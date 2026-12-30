@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARVAI – Hackathon Project Launcher</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 32px 20px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.4);
+      color: #bfdbfe;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 15px;
+      max-width: 660px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+    .status-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+    .dot.up { background: #10b981; box-shadow: 0 0 10px #10b981; }
+    .dot.down { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb, #4f46e5, #7c3aed);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 24px 0 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 18px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      background: rgba(59, 130, 246, 0.14);
+      border-color: rgba(96, 165, 250, 0.5);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .card p {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .card .url {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #93c5fd;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .note {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .note code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">SARVAI &bull; National AI Platform</div>
+      <h1>One AI for Every Citizen</h1>
+      <p class="subtitle">
+        Direct launcher for the <strong>SARVAI Hackathon Project</strong>.
+        Click below to open the live web app, Universal Government Services AI,
+        Computer Use Agent, or browse the copied project files in this folder.
+      </p>
+
+      <div class="status-row">
+        <div class="status-pill">
+          <span class="dot" id="fe-dot"></span>
+          <span id="fe-text">Frontend (:5173): Checking...</span>
+        </div>
+        <div class="status-pill">
+          <span class="dot" id="be-dot"></span>
+          <span id="be-text">Backend API (:8000): Checking...</span>
+        </div>
+      </div>
+
+      <div class="cta-group">
+        <a class="btn btn-primary" href="http://localhost:5173/" target="_blank">Open SARVAI Website (Dev :5173)</a>
+        <a class="btn btn-secondary" href="http://localhost:8000/" target="_blank">Open Built App (:8000)</a>
+        <a class="btn btn-secondary" href="http://localhost:8000/docs" target="_blank">FastAPI Docs</a>
+      </div>
+    </div>
+
+    <div class="section-title">Application Pages</div>
+    <div class="grid">
+      <a class="card" href="http://localhost:5173/" target="_blank">
+        <h3>Home Landing Portal</h3>
+        <p>Main SARVAI landing page with multilingual search and agent overview.</p>
+        <span class="url">http://localhost:5173/</span>
+      </a>
+      <a class="card" href="http://localhost:5173/civic-agent" target="_blank">
+        <h3>Universal Govt AI &amp; Computer Use</h3>
+        <p>Domain-based government service search, document wallet OCR, and live form filling.</p>
+        <span class="url">http://localhost:5173/civic-agent</span>
+      </a>
+      <a class="card" href="http://localhost:5173/chat" target="_blank">
+        <h3>Universal AI Chat</h3>
+        <p>Central orchestrator chat with specialized agents, action cards, and automations.</p>
+        <span class="url">http://localhost:5173/chat</span>
+      </a>
+      <a class="card" href="http://localhost:5173/dashboard" target="_blank">
+        <h3>Citizen Dashboard</h3>
+        <p>Personalized overview, reminders, weather, and mandi rates.</p>
+        <span class="url">http://localhost:5173/dashboard</span>
+      </a>
+      <a class="card" href="http://localhost:5173/agents" target="_blank">
+        <h3>Agent Hub</h3>
+        <p>Browse all specialized AI agents across education, farming, business, and governance.</p>
+        <span class="url">http://localhost:5173/agents</span>
+      </a>
+      <a class="card" href="http://localhost:5173/documents" target="_blank">
+        <h3>Document Centre</h3>
+        <p>Upload and manage documents for RAG search and application readiness.</p>
+        <span class="url">http://localhost:5173/documents</span>
+      </a>
+      <a class="card" href="http://localhost:5173/demo" target="_blank">
+        <h3>Demo Showcase</h3>
+        <p>Guided hackathon demonstration scenarios.</p>
+        <span class="url">http://localhost:5173/demo</span>
+      </a>
+      <a class="card" href="http://localhost:8000/docs" target="_blank">
+        <h3>Backend API (Swagger UI)</h3>
+        <p>Interactive documentation for all FastAPI endpoints.</p>
+        <span class="url">http://localhost:8000/docs</span>
+      </a>
+    </div>
+
+    <div class="section-title">Project Files in This Folder</div>
+    <div class="grid">
+      <a class="card" href="./backend/">
+        <h3>backend/</h3>
+        <p>FastAPI app, AI agents, orchestrator, domain search, computer use, and API routes.</p>
+        <span class="url">./backend/</span>
+      </a>
+      <a class="card" href="./frontend/">
+        <h3>frontend/</h3>
+        <p>React + Vite + TypeScript source code (<code>src/</code>) and production build (<code>dist/</code>).</p>
+        <span class="url">./frontend/</span>
+      </a>
+      <a class="card" href="./uploads/">
+        <h3>uploads/</h3>
+        <p>Uploaded sample documents stored for the platform.</p>
+        <span class="url">./uploads/</span>
+      </a>
+      <a class="card" href="./README.md">
+        <h3>README.md &amp; Config</h3>
+        <p>Project documentation, <code>start.bat</code>, <code>sarvai.db</code>, and <code>.env.example</code>.</p>
+        <span class="url">./README.md</span>
+      </a>
+    </div>
+
+    <div class="note">
+      <strong>If the servers show Offline:</strong> Double-click <code>start.bat</code> inside this folder to launch SARVAI.
+      The built website will open at <code>http://localhost:8000/</code> (and the Vite dev server at <code>http://localhost:5173/</code> when dependencies are installed).<br />
+      <strong>Note:</strong> Large runtime folders (<code>.tools/</code> and <code>frontend/node_modules/</code>, ~737 MB combined) were not duplicated into OneDrive; <code>start.bat</code> reuses them from <code>C:\Users\VICTUS\project.antigravity\.tools</code>.
+    </div>
+
+    <div class="footer">
+      SARVAI Hackathon Folder &bull; Source workspace: C:\Users\VICTUS\project.antigravity
+    </div>
+  </div>
+
+  <script>
+    async function checkStatus(url, dotId, textId, label) {
+      const dot = document.getElementById(dotId);
+      const text = document.getElementById(textId);
+      try {
+        await fetch(url, { mode: 'no-cors', cache: 'no-store' });
+        dot.className = 'dot up';
+        text.textContent = label + ': Online';
+      } catch (e) {
+        dot.className = 'dot down';
+        text.textContent = label + ': Offline (run start.bat)';
+      }
+    }
+
+    checkStatus('http://localhost:5173/', 'fe-dot', 'fe-text', 'Frontend (:5173)');
+    checkStatus('http://localhost:8000/api/v1/gov-services', 'be-dot', 'be-text', 'Backend API (:8000)');
+  </script>
+</body>
+</html>
